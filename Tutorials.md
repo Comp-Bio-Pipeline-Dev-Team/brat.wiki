@@ -1,0 +1,1 @@
+running on HPC/local, running with conda/apptainer, how to configure both required .csv files, how to resume from point of failure
