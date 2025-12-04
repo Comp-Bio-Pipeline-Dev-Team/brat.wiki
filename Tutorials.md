@@ -139,7 +139,7 @@ brat \
     --dry_run ## if included, will pretend to run brat to check for file path errors before you actually run it 
 ```
 
-We've included a handy `bash` script that lists all of the parameters above, so if you're lazy like me and don't want to type the command into your terminal every time you run `brat`, you can easily edit and run the [script](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/utils/run_brat.sh) instead. 
+We've included a handy `bash` script that lists all of the parameters above, so if you're lazy like me and don't want to type the command into your terminal every time you run `brat`, you can easily edit and run the [script](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/drybones/files_for_users/run_brat_local.sh) instead. 
 
 ### HPC
 HPC execution means that you're running `brat` on a high-performance compute cluster, which usually involves some sort of job scheduler (slurm, PBS, etc.). This is the preferred method for any bulk RNA-seq analysis due to high computational and storage demands. 
@@ -158,7 +158,7 @@ default-resources:
 > [!IMPORTANT] 
 > If your `brat` run keeps failing due to lack of resources, please consult the `log` file for which steps need additional resources and adjust your slurm profile accordingly!
 
-Typically, no computational processes should be run on the login node of an HPC, because of this, `brat` must be run in an interactive session or through a job submission. We've included a template `sbatch` script (MADI PUT LINK HERE) for you (_note: this `sbatch` script is configured to AMC's HPC, Alpine and may need to be changed to fit your HPC requirements!_). 
+Typically, no computational processes should be run on the login node of an HPC, because of this, `brat` must be run in an interactive session or through a job submission. We've included a template `sbatch` [script](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/drybones/files_for_users/run_brat_slurm.sh) for you (_note: this `sbatch` script is configured to AMC's HPC, Alpine and may need to be changed to fit your HPC requirements!_). 
 
 **An example of HPC slurm execution:**
 
@@ -240,12 +240,6 @@ brat \
     --latency_wait 60 \ ## default is 60s, can be increased/decreased
     --use_singularity \ ## if included, will run with singularity/apptainer
     --dry_run ## if included, will pretend to run brat to check for file path errors before you actually run it 
-```
-
-Then submit the `sbatch` script above.
-
-```bash
-sbatch brat_slurm.sbatch
 ```
 
 ## Deployment method
