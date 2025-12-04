@@ -1,0 +1,1 @@
+using this pipeline with singularity/apptainer on mac (virtual machine) and windows (WSL)
