@@ -1,4 +1,4 @@
-common questions and problems with the pipeline
+If you have ideas for questions to add to this page, please submit an issue!
 
 # What if my FASTQs are separated into subdirectories?
 
