@@ -7,7 +7,7 @@ This tool has a lot of flexibility, but with increased flexibility comes increas
 Below you'll find a list of all the required/optional parameters and their explanations for `brat`. This page will also be displayed if you type `brat --help` into your terminal.
 
 ```bash
-usage: brat.py [-h] [--raw_seq_dir RAW_SEQ_DIR] [--metadata_file METADATA_FILE] [--out_dir_name OUT_DIR_NAME] [--profile PROFILE] [--fastq_screen_genomes FASTQ_SCREEN_GENOMES]
+usage: brat [-h] [--raw_seq_dir RAW_SEQ_DIR] [--metadata_file METADATA_FILE] [--out_dir_name OUT_DIR_NAME] [--profile PROFILE] [--fastq_screen_genomes FASTQ_SCREEN_GENOMES]
                [--fastq_screen_subset_num FASTQ_SCREEN_SUBSET_NUM] [--genome_fasta GENOME_FASTA] [--genome_name GENOME_NAME] [--gtf_file GTF_FILE] [--annot_col_name ANNOT_COL_NAME]
                [--read_length READ_LENGTH] [--refflat REFFLAT] [--ribosomal_int_list RIBOSOMAL_INT_LIST] [--run_rsem] [--extra_cutadapt_params EXTRA_CUTADAPT_PARAMS]
                [--extra_star_params EXTRA_STAR_PARAMS] [--extra_rsem_params EXTRA_RSEM_PARAMS] [--latency_wait LATENCY_WAIT] [--use_singularity] [--dry_run]
@@ -53,6 +53,9 @@ options:
   --dry_run             If this parameter is specified, you can practice running the workflow without actually starting it
 ```
 
+## Required input files
+input files that you must provide when running `brat`.
+
 ## Configuring required CSVs 
 There are 2 `.csv` files that are required inputs for `brat`:
 
@@ -84,17 +87,166 @@ The metadata file **must have** at least 3 columns; `sampleid`, `forward`, and `
 >
 > If your FASTQs are located at `/home/my_bulk_seqs`, you would enter `--raw_seq_dir /home/my_bulk_seqs`. `brat` will look for `s1_R1.fq.gz` at `/home/my_bulk_seqs/s1_R1.fq.gz`. 
 >
-> **For information on what to do if your FASTQs are in separate subdirectories, see this FAQ!**
-
+> **For information on what to do if your FASTQs are in separate subdirectories, [see this FAQ](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/wiki/FAQs-and-Troubleshooting#what-if-my-fastqs-are-separated-into-subdirectories)!**
 
 ### **FASTQ screen genomes file**
 
+The FASTQ screen genomes file is a bit more simple than the metadata file. This file contains the names and links to possible sample contaminant genomes. We've included a [pre-built file](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/files_for_users/fastq_screen_genomes.csv) with common contaminants and links to their genome FASTAs. If you would like additional possible contaminants included, you're welcome to add them to the pre-built file, just make sure that its still in `.csv` format when you save it!
+
+**Common contaminants we've included:**
+
+| Contaminant                      | GCF          | Link          |
+|-------------------------------|------------------|------------------|
+| Acholeplasma laidlawii PG-8A                            | GCF_000018785.1_ASM1878v1      | https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/018/785/GCF_000018785.1_ASM1878v1/GCF_000018785.1_ASM1878v1_genomic.fna.gz       |
+| Mesomycoplasma hyorhinis MCLD                            | GCF_000211295.1_ASM21129v1      | https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/211/295/GCF_000211295.1_ASM21129v1/GCF_000211295.1_ASM21129v1_genomic.fna.gz      |
+| Metamycoplasma hominis ATCC-23114                            | GCF_000085865.1_ASM8586v1      | https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/085/865/GCF_000085865.1_ASM8586v1/GCF_000085865.1_ASM8586v1_genomic.fna.gz      |
+| Mycoplasmopsis fermentans M64                            | GCF_000186005.1_ASM18600v1      | https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/186/005/GCF_000186005.1_ASM18600v1/GCF_000186005.1_ASM18600v1_genomic.fna.gz      |
 
 ## Execution
+There are 2 execution options for `brat`; local and HPC (high performance compute cluster).
 
 ### Local
+Local execution means that you aren't working with a job scheduler (slurm, PBS, etc.) and can work well when you only have a few small samples. Since `brat` was built using snakemake, local execution still requires a profile. We've provided a [local profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/files_for_users/local_profile.yml) for you that you're welcome to edit for your specific needs ([additional snakemake command-line parameters](https://snakemake.readthedocs.io/en/stable/getting_started/migration.html#command-line-interface)).
+
+> [!IMPORTANT] 
+> If you want to run `brat` locally using singularity/apptainer images instead of conda environments, you **MUST** have `apptainer` installed! Please see the [section below](#deployment-method) for additional information. 
+
+**An example of local execution:**
+
+```bash
+conda activate brat_v1.0.0
+
+brat \
+    --raw_seq_dir '/home/my_bulk_seqs' \
+    --metadata_file 'metadata.csv' \
+    --out_dir_name 'brat_out' \ ## this is the default name, can be changed 
+    --profile 'mylocal_profile.yml' \ ## local execution profile
+    --fastq_screen_genomes 'fastq_screen_genomes.csv' \ ## fastq screen contaminants 
+    --genome_fasta 'GRCh38.p14.genome.fa' \ ## the genome FASTA for your samples
+    --genome_name 'GRCh38.p14' \ ## the name of this genome
+    --gtf_file 'gencode.v48.annotation.gtf' \ ## the annotation file for your genome
+    --annot_col_name 'gene_name' \ ## default is gene_id, this will work for most annotation files except for gencode ones
+    --read_length 0 \ ## default, we will calculate the read length for you unless specified
+    --refflat 'gencode.v48.annotation.refflat' \ ## picard refFlat file
+    --ribosomal_int_list 'GRCh38.p14_ribosomal_interval_list_with_header.txt' \ ## picard rRNA interval list
+## optional parameters!! ##
+    --run_rsem \ ## if included, will run RSEM as an optional quantification method 
+    --extra_cutadapt_params ' ' \
+    --extra_star_params ' ' \
+    --extra_rsem_params ' ' \
+    --latency_wait 60 \ ## default is 60s, can be increased/decreased
+    --use_singularity \ ## if included, will run with singularity/apptainer
+    --dry_run ## if included, will pretend to run brat to check for file path errors before you actually run it 
+```
+
+We've included a handy `bash` script that lists all of the parameters above, so if you're lazy like me and don't want to type the command into your terminal every time you run `brat`, you can easily edit and run the [script](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/utils/run_brat.sh) instead. 
 
 ### HPC
+HPC execution means that you're running `brat` on a high-performance compute cluster, which usually involves some sort of job scheduler (slurm, PBS, etc.). This is the preferred method for any bulk RNA-seq analysis due to high computational and storage demands. 
+
+> [!IMPORTANT] 
+> `brat` currently **only supports slurm execution**! If you would like us to build out support for additional job schedulers, please open an issue.  
+
+HPC execution also requires a profile. This profile is incredibly important for communicating with slurm, managing job submissions, and resource requests. We've provided a [slurm profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/files_for_users/slurm_profile.yml) for you where we have already included the usual resources (time, memory, cores) required to run each step of `brat`. Depending on the HPC you're running `brat` on, you'll most likely need to change the partition and account entries of the slurm profile template. If you're unsure what to put, consult the documentation for your HPC.
+
+```yaml
+default-resources:
+    slurm_partition: "your_hpc_partition"
+    slurm_account: "your_slurm_account"
+```
+
+> [!IMPORTANT] 
+> If your `brat` run keeps failing due to lack of resources, please consult the `log` file for which steps need additional resources and adjust your slurm profile accordingly!
+
+Typically, no computational processes should be run on the login node of an HPC, because of this, `brat` must be run in an interactive session or through a job submission. We've included a template `sbatch` script (MADI PUT LINK HERE) for you (_note: this `sbatch` script is configured to AMC's HPC, Alpine and may need to be changed to fit your HPC requirements!_). 
+
+**An example of HPC slurm execution:**
+
+> [!IMPORTANT] 
+> `brat` can usually be run with singularity/apptainer images rather than conda environments with HPC execution since most HPCs support singularity/apptainer installation. 
+
+```bash
+#!/bin/bash
+
+#SBATCH --nodes=1 # use one node
+#SBATCH --time=10:00:00 # 10h, make sure this is long enough to run the entire analysis
+#SBATCH --account=amc-general # normal, amc, long, mem (use mem when using the amem partition) - THESE ARE AMC-ALPINE SPECIFIC
+#SBATCH --partition=amilan # amilian, ami100, aa100, amem, amc - THESE ARE AMC-ALPINE SPECIFIC
+#SBATCH --qos=normal 
+#SBATCH --ntasks=1 # total processes/threads, shouldn't need more than this
+#SBATCH --job-name=my_brat_run_DATE
+#SBATCH --output=my_brat_run_DATE_%J.log ## consult this file if your brat run fails!
+#SBATCH --mem=5G # suffix K,M,G,T can be used with default to M, brat uses <5G 
+#SBATCH --mail-user=YOUR_EMAIL@SCHOOL.EDU
+#SBATCH --mail-type=ALL ## will send you an email when this job starts, stops, or fails
+#SBATCH --error=my_brat_run_DATE_%J.err ## consult this file if your brat run fails!
+
+## THIS IS AMC-ALPINE SPECIFIC
+module load miniforge/24.11.3-0
+module load singularity/3.6.4
+conda activate brat_v1.0.0
+
+## if you're using relative paths: you may want to add this command to the sbatch script
+## because if not, you have to submit job from within the directory your input files live in
+## cd /home/mydir/
+
+## THIS IS AMC-ALPINE SPECIFIC
+## to use with apptainer/referencing singularity containers
+## can add to your .bashrc so you dont have to include here
+export SINGULARITY_CACHEDIR=/scratch/alpine/$USER 
+export SINGULARITY_CACHDIR=/scratch/alpine/$USER
+export SINGULARITY_TMPDIR=/scratch/alpine/$USER
+export TMP=/scratch/alpine/$USER
+export TMPDIR=/scratch/alpine/$USER
+export TEMP=/scratch/alpine/$USER
+export TEMPDIR=/scratch/alpine/$USER
+
+## symlinking apptainer_cache so images aren't saved to home directory (not enough storage)
+if [ -L "/scratch/alpine/$USER/apptainer_cache" ]; 
+then
+    echo "Singularity symlink already exists!"
+else
+    echo "Singularity symlink does not exist. Generating symlink..."
+    ln -s /scratch/alpine/$USER/apptainer_cache ~/.singularity
+fi
+
+## adding brat directory to global path so you can execute brat from anywhere in your computer
+## this can also be added to your .bashrc so you dont have to run it again like so:
+## echo 'export PATH=/scratch/alpine/${USER}/brat/:$PATH' >> ~/.bashrc && source ~/.bashrc
+export PATH=/scratch/alpine/${USER}/brat/:$PATH
+
+## if you're getting this error: brat: command not found, run the command below
+##chmod +x /scratch/alpine/$USER/brat/brat
+
+## actually running brat
+brat \
+    --raw_seq_dir 'my_bulk_seqs' \
+    --metadata_file 'metadata.csv' \
+    --out_dir_name 'brat_out' \ ## this is the default name, can be changed 
+    --profile 'slurm_profile.yml' \ ## slurm execution profile
+    --fastq_screen_genomes 'fastq_screen_genomes.csv' \ ## fastq screen contaminants 
+    --genome_fasta 'GRCh38.p14.genome.fa' \ ## the genome FASTA for your samples
+    --genome_name 'GRCh38.p14' \ ## the name of this genome
+    --gtf_file 'gencode.v48.annotation.gtf' \ ## the annotation file for your genome
+    --annot_col_name 'gene_name' \ ## default is gene_id, this will work for most annotation files except for gencode ones
+    --read_length 0 \ ## default, we will calculate the read length for you unless specified
+    --refflat 'gencode.v48.annotation.refflat' \ ## picard refFlat file
+    --ribosomal_int_list 'GRCh38.p14_ribosomal_interval_list_with_header.txt' \ ## picard rRNA interval list
+## optional parameters!! ##
+    --run_rsem \ ## if included, will run RSEM as an optional quantification method 
+    --extra_cutadapt_params ' ' \
+    --extra_star_params ' ' \
+    --extra_rsem_params ' ' \
+    --latency_wait 60 \ ## default is 60s, can be increased/decreased
+    --use_singularity \ ## if included, will run with singularity/apptainer
+    --dry_run ## if included, will pretend to run brat to check for file path errors before you actually run it 
+```
+
+Then submit the `sbatch` script above.
+
+```bash
+sbatch brat_slurm.sbatch
+```
 
 ## Deployment method
 
