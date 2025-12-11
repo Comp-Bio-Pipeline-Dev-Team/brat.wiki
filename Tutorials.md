@@ -1,7 +1,5 @@
-Below you'll find tutorials for the various options of running brat along with information on how to format the 2 required `.csv` input files. 
-
 # Running brat
-This tool has a lot of flexibility, but with increased flexibility comes increased risk of errors. Don't fret, these docs are here to help you :)
+This tool has a lot of flexibility, but with increased flexibility comes increased risk of errors. Don't fret, these docs are here to help you :). Below you'll find tutorials and information for the various options of running `brat`.
 
 ## Parameters
 Below you'll find a list of all the required/optional parameters and their explanations for `brat`. This page will also be displayed if you type `brat --help` into your terminal.
@@ -54,12 +52,23 @@ options:
 ```
 
 ## Required input files
-input files that you must provide when running `brat`.
+There are 8 input files that you must provide when running `brat`.
 
-## Configuring required CSVs 
+| Input File                       | Type          | Additional Information          |
+|-------------------------------|------------------|------------------|
+| Raw sequences                            | `.fastq.gz`      | the RNA-seq samples you want analyzed.      |
+| Metadata                            | `.csv`     | sample ids and associated forward and reverse files, see [below](#metadata-file).      |
+| Workflow profile                            | `.yaml`      | sets computational resources that `brat` will use and coordinates with `slurm` executors. examples are provided [here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/tree/main/files_for_users).     |
+| FASTQ screen genomes                            | `.csv`     | the names of and links to possible contaminant genomes, see [below](#fastq-screen-genomes-file).      |
+| Genome FASTA                            | `.fasta`, `.fa`     | the genome for your samples (i.e. human, mouse, E. coli, etc).      |
+| Genome Annotation                            | `.gtf`     | the annotation file for your genome used to map your sequences to actual genes. this **must match** your genome `.fasta` file above!      |
+| Genome RefFlat (picard)                            | `.refflat`     | translates genomic alignments to gene-level RNA-seq metrics (introns, exons, UTRs, ribosomal content) which are essential for RNA quality control and gene expression analysis.       |
+| Genome rRNA interval list (picard)                            | `.txt`     | quantifies ribosomal RNA (rRNA) reads to assess quality, rRNA contamination, and gene-level RNA-seq metrics (introns, exons, UTRs). this list has the genomic coordinates for all rRNA genes.     |
+
+### Configuring required CSVs 
 There are 2 `.csv` files that are required inputs for `brat`:
 
-### **Metadata file**
+#### **Metadata file**
 
 The metadata file **must have** at least 3 columns; `sampleid`, `forward`, and `reverse`. 
 
@@ -89,7 +98,7 @@ The metadata file **must have** at least 3 columns; `sampleid`, `forward`, and `
 >
 > **For information on what to do if your FASTQs are in separate subdirectories, [see this FAQ](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/wiki/FAQs-and-Troubleshooting#what-if-my-fastqs-are-separated-into-subdirectories)!**
 
-### **FASTQ screen genomes file**
+#### **FASTQ screen genomes file**
 
 The FASTQ screen genomes file is a bit more simple than the metadata file. This file contains the names and links to possible sample contaminant genomes. We've included a [pre-built file](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/files_for_users/fastq_screen_genomes.csv) with common contaminants and links to their genome FASTAs. If you would like additional possible contaminants included, you're welcome to add them to the pre-built file, just make sure that its still in `.csv` format when you save it!
 
@@ -122,10 +131,12 @@ brat \
     --out_dir_name 'brat_out' \ ## this is the default name, can be changed 
     --profile 'mylocal_profile.yml' \ ## local execution profile
     --fastq_screen_genomes 'fastq_screen_genomes.csv' \ ## fastq screen contaminants 
+    --fastq_screen_subset_num 0 \ ## default, includes all sequences
     --genome_fasta 'GRCh38.p14.genome.fa' \ ## the genome FASTA for your samples
     --genome_name 'GRCh38.p14' \ ## the name of this genome
     --gtf_file 'gencode.v48.annotation.gtf' \ ## the annotation file for your genome
     --annot_col_name 'gene_name' \ ## default is gene_id, this will work for most annotation files except for gencode ones
+    --transcript_type 'exon' \ ## default is exon, this will work for most annotation files except for bacterial/viral ones
     --read_length 0 \ ## default, we will calculate the read length for you unless specified
     --refflat 'gencode.v48.annotation.refflat' \ ## picard refFlat file
     --ribosomal_int_list 'GRCh38.p14_ribosomal_interval_list_with_header.txt' \ ## picard rRNA interval list
@@ -225,10 +236,12 @@ brat \
     --out_dir_name 'brat_out' \ ## this is the default name, can be changed 
     --profile 'slurm_profile.yml' \ ## slurm execution profile
     --fastq_screen_genomes 'fastq_screen_genomes.csv' \ ## fastq screen contaminants 
+    --fastq_screen_subset_num 0 \ ## default, includes all sequences 
     --genome_fasta 'GRCh38.p14.genome.fa' \ ## the genome FASTA for your samples
     --genome_name 'GRCh38.p14' \ ## the name of this genome
     --gtf_file 'gencode.v48.annotation.gtf' \ ## the annotation file for your genome
     --annot_col_name 'gene_name' \ ## default is gene_id, this will work for most annotation files except for gencode ones
+    --transcript_type 'exon' \ ## default is exon, this will work for most annotation files except for bacterial/viral ones
     --read_length 0 \ ## default, we will calculate the read length for you unless specified
     --refflat 'gencode.v48.annotation.refflat' \ ## picard refFlat file
     --ribosomal_int_list 'GRCh38.p14_ribosomal_interval_list_with_header.txt' \ ## picard rRNA interval list
@@ -243,9 +256,12 @@ brat \
 ```
 
 ## Deployment method
+The `conda` versus `apptainer` paradox: which do you use? 
 
-### Apptainer
+|                       | Conda          | Apptainer/Singularity          |
+|-------------------------------|------------------|------------------|
+| **Pros**                           | - support for every OS (mac, windows, linux) <br> - well-known <br> - easy to use (mostly)      | - only requires `apptainer` installation (less computational overhead) <br> - software tools are pre-installed and ready for use <br> - all software tools are version-controlled with no conflicts      |
+| **Cons**                           | - package dependency/version conflicts <br> - channel differences based on OS <br> - specific versions of packages may not be available for every OS     | - `apptainer` can only be installed on linux OS (for workarounds, see [here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/wiki/Local-Execution-with-Apptainer))    |
 
-### Conda
 
 ## Resuming from a point of failure
