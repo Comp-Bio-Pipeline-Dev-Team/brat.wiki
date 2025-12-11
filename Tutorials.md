@@ -5,25 +5,35 @@ This tool has a lot of flexibility, but with increased flexibility comes increas
 Below you'll find a list of all the required/optional parameters and their explanations for `brat`. This page will also be displayed if you type `brat --help` into your terminal.
 
 ```bash
-usage: brat [-h] [--raw_seq_dir RAW_SEQ_DIR] [--metadata_file METADATA_FILE] [--out_dir_name OUT_DIR_NAME] [--profile PROFILE] [--fastq_screen_genomes FASTQ_SCREEN_GENOMES]
-               [--fastq_screen_subset_num FASTQ_SCREEN_SUBSET_NUM] [--genome_fasta GENOME_FASTA] [--genome_name GENOME_NAME] [--gtf_file GTF_FILE] [--annot_col_name ANNOT_COL_NAME]
-               [--read_length READ_LENGTH] [--refflat REFFLAT] [--ribosomal_int_list RIBOSOMAL_INT_LIST] [--run_rsem] [--extra_cutadapt_params EXTRA_CUTADAPT_PARAMS]
-               [--extra_star_params EXTRA_STAR_PARAMS] [--extra_rsem_params EXTRA_RSEM_PARAMS] [--latency_wait LATENCY_WAIT] [--use_singularity] [--dry_run]
+usage: brat    [-h] [--raw_seq_dir RAW_SEQ_DIR] [--metadata_file METADATA_FILE]
+               [--out_dir_name OUT_DIR_NAME] [--profile PROFILE]
+               [--fastq_screen_genomes FASTQ_SCREEN_GENOMES]
+               [--fastq_screen_subset_num FASTQ_SCREEN_SUBSET_NUM] [--genome_fasta GENOME_FASTA]
+               [--genome_name GENOME_NAME] [--gtf_file GTF_FILE] [--annot_col_name ANNOT_COL_NAME]
+               [--transcript_type TRANSCRIPT_TYPE] [--read_length READ_LENGTH] [--refflat REFFLAT]
+               [--ribosomal_int_list RIBOSOMAL_INT_LIST] [--run_rsem]
+               [--extra_cutadapt_params EXTRA_CUTADAPT_PARAMS] [--extra_star_params EXTRA_STAR_PARAMS]
+               [--extra_rsem_params EXTRA_RSEM_PARAMS] [--latency_wait LATENCY_WAIT]
+               [--use_singularity] [--dry_run]
 
 options:
   -h, --help            show this help message and exit
   --raw_seq_dir RAW_SEQ_DIR
                         The filepath to the directory containing raw sequencing files.
   --metadata_file METADATA_FILE
-                        The filepath to the metadata file as a .csv. Your metadata file must contain at least three columns: 'sampleid', 'forward', and 'reverse'.
+                        The filepath to the metadata file as a .csv. Your metadata file must contain at
+                        least three columns: 'sampleid', 'forward', and 'reverse'.
   --out_dir_name OUT_DIR_NAME
                         The name of the output directory, default is 'brat_out'.
   --profile PROFILE     The filepath to the snakemake profile .yaml file you want to use.
   --fastq_screen_genomes FASTQ_SCREEN_GENOMES
-                        The filepath to the .csv file containing names/urls to fastq screen possible contaminant genomes. The file must contain two columns: 'genome_name' and 'url'. A
-                        pre-built .csv file is provided for you in the github repo at: https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq.
+                        The filepath to the .csv file containing names/urls to fastq screen possible
+                        contaminant genomes. The file must contain two columns: 'genome_name' and
+                        'url'. A pre-built .csv file is provided for you in the github repo at:
+                        https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq.
   --fastq_screen_subset_num FASTQ_SCREEN_SUBSET_NUM
-                        The number of reads to use for fastq screen contamination estimation, default is 0 (0 means all reads). Note: using all reads can be very slow for large
+                        The number of reads to use for fastq screen contamination estimation, default
+                        is 0 (0 means all reads). Note: using all reads can be very slow for large
                         datasets, fastq_screen default is 100000 reads.
   --genome_fasta GENOME_FASTA
                         The filepath to the genome fasta file.
@@ -31,24 +41,35 @@ options:
                         The name of the genome, e.g. hg38, mm10, etc.
   --gtf_file GTF_FILE   The filepath to the gtf annotation file.
   --annot_col_name ANNOT_COL_NAME
-                        The column name in the gtf file that contains the gene names, default is gene_id.
+                        The column name in the gtf file that contains the gene names, default is
+                        gene_id.
+  --transcript_type TRANSCRIPT_TYPE
+                        The type of transcripts in the gtf file that you want your reads aligned to,
+                        default is exon. Note: exon is recommended for most use cases, unless using
+                        bacterial/viral genome gtf files.
   --read_length READ_LENGTH
                         The length of the reads, if not specified, the pipeline will infer read length.
   --refflat REFFLAT     The filepath to the picard refflat file.
   --ribosomal_int_list RIBOSOMAL_INT_LIST
                         The filepath to the picard ribsomal interval list file.
-  --run_rsem            Boolean, True or False, whether or not to run rsem quantification, default is False.
+  --run_rsem            Boolean, True or False, whether or not to run rsem quantification, default is
+                        False.
   --extra_cutadapt_params EXTRA_CUTADAPT_PARAMS
-                        Extra parameters to pass to cutadapt, written on a single line and enclosed in single quotes.
+                        Extra parameters to pass to cutadapt, written on a single line and enclosed in
+                        single quotes.
   --extra_star_params EXTRA_STAR_PARAMS
-                        Extra parameters to pass to STAR, written on a single line and enclosed in single quotes.
+                        Extra parameters to pass to STAR, written on a single line and enclosed in
+                        single quotes.
   --extra_rsem_params EXTRA_RSEM_PARAMS
-                        Extra parameters to pass to RSEM, written on a single line and enclosed in single quotes.
+                        Extra parameters to pass to RSEM, written on a single line and enclosed in
+                        single quotes.
   --latency_wait LATENCY_WAIT
                         The amount of time (in seconds) to wait for files to appear
-  --use_singularity     If this parameter is specified, the workflow will run using singularity containers instead of conda environments (default). NOTE: apptainer MUST be installed to
-                        run this pipeline with singularity!
-  --dry_run             If this parameter is specified, you can practice running the workflow without actually starting it
+  --use_singularity     If this parameter is specified, the workflow will run using singularity
+                        containers instead of conda environments (default). NOTE: apptainer MUST be
+                        installed to run this pipeline with singularity!
+  --dry_run             If this parameter is specified, you can practice running the workflow without
+                        actually starting it
 ```
 
 ## Required input files
@@ -115,7 +136,7 @@ The FASTQ screen genomes file is a bit more simple than the metadata file. This 
 There are 2 execution options for `brat`; local and HPC (high performance compute cluster).
 
 ### Local
-Local execution means that you aren't working with a job scheduler (slurm, PBS, etc.) and can work well when you only have a few small samples. Since `brat` was built using snakemake, local execution still requires a profile. We've provided a [local profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/files_for_users/local_profile.yml) for you that you're welcome to edit for your specific needs ([additional snakemake command-line parameters](https://snakemake.readthedocs.io/en/stable/getting_started/migration.html#command-line-interface)).
+Local execution means that you aren't working with a job scheduler (slurm, PBS, etc.) and can work well when you only have a few small samples. Since `brat` was built using snakemake, local execution still requires a profile. We've provided a [local profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/files_for_users/local_profile.yml) for you that you're welcome to edit for your specific needs ([additional snakemake command-line parameters](https://snakemake.readthedocs.io/en/stable/getting_started/migration.html#command-line-interface)) or resource requirements.
 
 > [!IMPORTANT] 
 > If you want to run `brat` locally using singularity/apptainer images instead of conda environments, you **MUST** have `apptainer` installed! Please see the [section below](#deployment-method) for additional information. 
@@ -256,12 +277,29 @@ brat \
 ```
 
 ## Deployment method
-The `conda` versus `apptainer` paradox: which do you use? 
+The `conda` versus `apptainer` paradox: which do you use? Both methods of installing and accessing the software tools required for `brat` are perfectly okay, and the one you choose is ultimately up to personal preference. We've included a table of pros and cons below for your reference. 
+
+>[!IMPORTANT]
+> By default, **`brat` will run using `conda`** unless the `--use_singularity` flag is provided at run time!
 
 |                       | Conda          | Apptainer/Singularity          |
 |-------------------------------|------------------|------------------|
 | **Pros**                           | - support for every OS (mac, windows, linux) <br> - well-known <br> - easy to use (mostly)      | - only requires `apptainer` installation (less computational overhead) <br> - software tools are pre-installed and ready for use <br> - all software tools are version-controlled with no conflicts      |
 | **Cons**                           | - package dependency/version conflicts <br> - channel differences based on OS <br> - specific versions of packages may not be available for every OS     | - `apptainer` can only be installed on linux OS (for workarounds, see [here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/wiki/Local-Execution-with-Apptainer))    |
 
+> [!NOTE]
+> The developers (madi) prefer to use `apptainer`/`singularity` over `conda` if possible 
+
 
 ## Resuming from a point of failure
+If your `brat` run has failed, due to errors or lack of resources, you should be able to rerun it using the same command and parameters as before (including any fixes that were required on your end). When you rerun `brat`, it should restart where it left off, meaning that it shouldn't rerun any steps of the analysis that have already been completed. 
+
+**Conditions where `brat` will rerun previously completed steps:**
+- the name of the output directory has been changed or moved between runs 
+- contents of the output directory have been deleted 
+- the `tmp.brat` directory has been deleted 
+- input file locations or contents have been changed 
+- extra parameters have been added for cutadapt, STAR, or RSEM
+
+*This list is by no means exhaustive, but it contains the most common reasons why `brat` will rerun certain steps.*
+
