@@ -30,7 +30,7 @@ options:
                         The filepath to the .csv file containing names/urls to fastq screen possible
                         contaminant genomes. The file must contain two columns: 'genome_name' and
                         'url'. A pre-built .csv file is provided for you in the github repo at:
-                        https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq.
+                        https://github.com/Comp-Bio-Pipeline-Dev-Team/brat.
   --fastq_screen_subset_num FASTQ_SCREEN_SUBSET_NUM
                         The number of reads to use for fastq screen contamination estimation, default
                         is 0 (0 means all reads). Note: using all reads can be very slow for large
@@ -121,7 +121,7 @@ The metadata file **must have** at least 3 columns; `sampleid`, `forward`, and `
 
 #### **FASTQ screen genomes file**
 
-The FASTQ screen genomes file is a bit more simple than the metadata file. This file contains the names and links to possible sample contaminant genomes. We've included a [pre-built file](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/files_for_users/fastq_screen_genomes.csv) with common contaminants and links to their genome FASTAs. If you would like additional possible contaminants included, you're welcome to add them to the pre-built file, just make sure that its still in `.csv` format when you save it!
+The FASTQ screen genomes file is a bit more simple than the metadata file. This file contains the names and links to possible sample contaminant genomes. We've included a [pre-built file](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/fastq_screen_genomes.csv) with common contaminants and links to their genome FASTAs. If you would like additional possible contaminants included, you're welcome to add them to the pre-built file, just make sure that its still in `.csv` format when you save it!
 
 **Common contaminants we've included:**
 
@@ -136,7 +136,7 @@ The FASTQ screen genomes file is a bit more simple than the metadata file. This 
 There are 2 execution options for `brat`; local and HPC (high performance compute cluster).
 
 ### Local
-Local execution means that you aren't working with a job scheduler (slurm, PBS, etc.) and can work well when you only have a few small samples. Since `brat` was built using snakemake, local execution still requires a profile. We've provided a [local profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/files_for_users/local_profile.yml) for you that you're welcome to edit for your specific needs ([additional snakemake command-line parameters](https://snakemake.readthedocs.io/en/stable/getting_started/migration.html#command-line-interface)) or resource requirements.
+Local execution means that you aren't working with a job scheduler (slurm, PBS, etc.) and can work well when you only have a few small samples. Since `brat` was built using snakemake, local execution still requires a profile. We've provided a [local profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/local_profile.yml) for you that you're welcome to edit for your specific needs ([additional snakemake command-line parameters](https://snakemake.readthedocs.io/en/stable/getting_started/migration.html#command-line-interface)) or resource requirements.
 
 > [!IMPORTANT] 
 > If you want to run `brat` locally using singularity/apptainer images instead of conda environments, you **MUST** have `apptainer` installed! Please see the [section below](#deployment-method) for additional information. 
@@ -171,7 +171,7 @@ brat \
     --dry_run ## if included, will pretend to run brat to check for file path errors before you actually run it 
 ```
 
-We've included a handy `bash` script that lists all of the parameters above, so if you're lazy like me and don't want to type the command into your terminal every time you run `brat`, you can easily edit and run the [script](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/drybones/files_for_users/run_brat_local.sh) instead. 
+We've included a handy `bash` script that lists all of the parameters above, so if you're lazy like me and don't want to type the command into your terminal every time you run `brat`, you can easily edit and run the [script](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/run_brat_local.sh) instead. 
 
 ### HPC
 HPC execution means that you're running `brat` on a high-performance compute cluster, which usually involves some sort of job scheduler (slurm, PBS, etc.). This is the preferred method for any bulk RNA-seq analysis due to high computational and storage demands. 
@@ -179,7 +179,7 @@ HPC execution means that you're running `brat` on a high-performance compute clu
 > [!IMPORTANT] 
 > `brat` currently **only supports slurm execution**! If you would like us to build out support for additional job schedulers, please open an issue.  
 
-HPC execution also requires a profile. This profile is incredibly important for communicating with slurm, managing job submissions, and resource requests. We've provided a [slurm profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/main/files_for_users/slurm_profile.yml) for you where we have already included the usual resources (time, memory, cores) required to run each step of `brat`. Depending on the HPC you're running `brat` on, you'll most likely need to change the partition and account entries of the slurm profile template. If you're unsure what to put, consult the documentation for your HPC.
+HPC execution also requires a profile. This profile is incredibly important for communicating with slurm, managing job submissions, and resource requests. We've provided a [slurm profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/slurm_profile.yml) for you where we have already included the usual resources (time, memory, cores) required to run each step of `brat`. Depending on the HPC you're running `brat` on, you'll most likely need to change the partition and account entries of the slurm profile template. If you're unsure what to put, consult the documentation for your HPC.
 
 ```yaml
 default-resources:
@@ -190,7 +190,7 @@ default-resources:
 > [!IMPORTANT] 
 > If your `brat` run keeps failing due to lack of resources, please consult the `log` file for which steps need additional resources and adjust your slurm profile accordingly!
 
-Typically, no computational processes should be run on the login node of an HPC, because of this, `brat` must be run in an interactive session or through a job submission. We've included a template `sbatch` [script](https://github.com/Comp-Bio-Pipeline-Dev-Team/bulk_rna_seq/blob/drybones/files_for_users/run_brat_slurm.sh) for you (_note: this `sbatch` script is configured to AMC's HPC, Alpine and may need to be changed to fit your HPC requirements!_). 
+Typically, no computational processes should be run on the login node of an HPC, because of this, `brat` must be run in an interactive session or through a job submission. We've included a template `sbatch` [script](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/run_brat_slurm.sh) for you (_note: this `sbatch` script is configured to AMC's HPC, Alpine and may need to be changed to fit your HPC requirements!_). 
 
 **An example of HPC slurm execution:**
 
