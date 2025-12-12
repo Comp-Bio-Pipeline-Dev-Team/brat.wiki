@@ -291,7 +291,7 @@ The `conda` versus `apptainer` paradox: which do you use? Both methods of instal
 > The developers (madi) prefer to use `apptainer`/`singularity` over `conda` if possible 
 
 
-## Resuming from a point of failure
+# Resuming from a point of failure
 If your `brat` run has failed, due to errors or lack of resources, you should be able to rerun it using the same command and parameters as before (including any fixes that were required on your end). When you rerun `brat`, it should restart where it left off, meaning that it shouldn't rerun any steps of the analysis that have already been completed. 
 
 **Conditions where `brat` will rerun previously completed steps:**
