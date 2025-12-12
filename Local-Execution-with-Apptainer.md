@@ -1,12 +1,12 @@
-You can execute `brat` locally using `apptainer`/`singularity` as a deployment method on macOS ([Multipass](https://documentation.ubuntu.com/multipass/stable/)) and Windows ([WSL](https://learn.microsoft.com/en-us/windows/wsl/about)). 
+You can execute `brat` locally using `apptainer`/`singularity` as a deployment method on macOS and Windows with the virtual machine, [Multipass](https://documentation.ubuntu.com/multipass/stable/).
 
 > [!WARNING]
 > **This tutorial contains advanced concepts and may not be suitable for all users!** If this is out of your comfort zone, we recommend running `brat` locally with `conda`. 
 
-# macOS - Multipass
-Works with M-series or Intel-based macs. 
+# Setting Up Multipass (a step-by-step guide)
+This virtual machine is compatible with M-series and Intel-based macs. Windows users will need to install [VirtualBox](https://www.oracle.com/virtualization/technologies/vm/downloads/virtualbox-downloads.html) prior to installing `multipass`. 
 
-**1. Install Multipass**
+## **1. Install Multipass**
 
 Follow the [installation instructions](https://documentation.ubuntu.com/multipass/stable/how-to-guides/install-multipass/) for macOS. 
 Once finished, check that `multipass` was installed correctly by typing the following in your terminal:
@@ -15,7 +15,7 @@ Once finished, check that `multipass` was installed correctly by typing the foll
 multipass version
 ```
 
-**2. Create an Instance with Ubuntu 24.04** 
+## **2. Create an Instance with Ubuntu 24.04** 
 
 Next, create your own [`multipass` instance](https://documentation.ubuntu.com/multipass/stable/how-to-guides/manage-instances/create-an-instance/) for `brat` using Ubuntu 24.04 (noble/LTS). You will also need to set how much of your computer's resources you want to give to the instance, you can do this when you create the instance via the `--cpus`, `--disk`, and `--memory` parameters. 
 
@@ -23,7 +23,7 @@ Next, create your own [`multipass` instance](https://documentation.ubuntu.com/mu
 multipass launch noble --name run-brat --cpus 4 --disk 10G --memory 8G
 ```
 
-**3. If Needed: Customize Instance Resources**
+## **3. If Needed: Customize Instance Resources**
 
 If your instance runs out of space, you can [edit the resources](https://documentation.ubuntu.com/multipass/stable/how-to-guides/manage-instances/modify-an-instance/) allotted to the instance like so:
 
@@ -40,7 +40,7 @@ multipass set local.run-brat.disk=20G
 multipass set local.run-brat.memory=15G
 ``` 
 
-**4. Mounting Data into the Instance**
+## **4. Mounting Data into the Instance**
 
 You will also need to [share your input data](https://documentation.ubuntu.com/multipass/stable/how-to-guides/manage-instances/share-data-with-an-instance/) with the instance so that it can easily be referenced by `brat`. To do this all in one step, you can put all your input data in the same directory and then share that directory with the instance (i.e. mounting your data).
 
@@ -62,7 +62,7 @@ If you would like to unmount your data run:
 multipass unmount run-brat:/home/my_bulk_seqs
 ```
 
-**5. Using the Instance**
+## **5. Using the Instance**
 
 Now that your `run-brat` instance has been created with the proper resources and your input data shared, you can start using it! You will first need to actually start your instance:
 
@@ -82,7 +82,7 @@ If you would like to exit the instance you can just type `exit`. Even if you've 
 multipass stop run-brat
 ```
 
-**6. Install `brat` and its Dependencies in Instance**
+## **6. Install `brat` and its Dependencies in Instance**
 
 Let's pretend we just started and entered the `run-brat` instance, you now have a blank Ubuntu Linux image to run your analysis. Since this image is completely separate from everything on your local computer (minus the input data you mounted), you will need to install all required software for `brat`, even if you already have things installed on your local computer!!
 
@@ -138,12 +138,6 @@ apptainer --version
 
 maybe just link this out to the other installation instructions since they should be the same?
 
-**7. Running `brat` with Apptainer (finally!!)**
+## **7. Running `brat` with Apptainer (finally!!)**
 
 as usual, but talk about how you reference the mounted input files 
-
-# Windows - WSL (Windows Subsystem Linux)
-
-should I just tell them to use multipass for both mac and windows since it has support for both?
-
-
