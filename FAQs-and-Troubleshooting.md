@@ -15,3 +15,7 @@ If your FASTQs are in subdirectories under `/home/my_bulk_seqs`, you would still
 | s3                            | run3/s3_R1.fq.gz      | run3/s3_R2.fq.gz      |
 
 `brat` will look for the `s1` FASTQs at `/home/my_bulk_seqs/run1/s1_R1.fq.gz` and `/home/my_bulk_seqs/run1/s1_R2.fq.gz`.
+
+# How do I configure resources used by `brat`?
+
+Instructions on how to define/alter resources in the workflow profile `.yaml` file. Make note of how to define threads based on whether your system can handle hyper-threading or not!!
