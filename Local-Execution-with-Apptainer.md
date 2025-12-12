@@ -8,8 +8,7 @@ This virtual machine is compatible with M-series and Intel-based macs. Windows u
 
 ## **1. Install Multipass**
 
-Follow the [installation instructions](https://documentation.ubuntu.com/multipass/stable/how-to-guides/install-multipass/) for macOS. 
-Once finished, check that `multipass` was installed correctly by typing the following in your terminal:
+Follow the [installation instructions](https://documentation.ubuntu.com/multipass/stable/how-to-guides/install-multipass/) for macOS or Windows. Once finished, check that `multipass` was installed correctly by typing the following in your terminal:
 
 ```bash
 multipass version
