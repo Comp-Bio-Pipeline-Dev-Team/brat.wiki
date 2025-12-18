@@ -132,10 +132,7 @@ sudo apt install -y apptainer
 ## check install
 apptainer --version 
 ```
-
-**Installing `brat`**:
-
-maybe just link this out to the other installation instructions since they should be the same?
+- [brat](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/wiki/Installation-Methods) (same installation instructions)
 
 ## **7. Running `brat` with Apptainer (finally!!)**
 
