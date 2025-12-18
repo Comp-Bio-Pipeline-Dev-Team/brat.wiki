@@ -14,7 +14,7 @@ usage: brat    [-h] [--raw_seq_dir RAW_SEQ_DIR] [--metadata_file METADATA_FILE]
                [--ribosomal_int_list RIBOSOMAL_INT_LIST] [--run_rsem]
                [--extra_cutadapt_params EXTRA_CUTADAPT_PARAMS] [--extra_star_params EXTRA_STAR_PARAMS]
                [--extra_rsem_params EXTRA_RSEM_PARAMS] [--latency_wait LATENCY_WAIT]
-               [--use_singularity] [--dry_run]
+               [--use_singularity] [--dry_run] [--version]
 
 options:
   -h, --help            show this help message and exit
@@ -70,6 +70,7 @@ options:
                         installed to run this pipeline with singularity!
   --dry_run             If this parameter is specified, you can practice running the workflow without
                         actually starting it
+  --version, -v         show program's version number and exit
 ```
 
 ## Required input files
