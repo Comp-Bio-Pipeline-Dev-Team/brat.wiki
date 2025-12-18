@@ -21,10 +21,10 @@ echo $PATH
 > echo 'export PATH=/full/path/to/brat/:$PATH' >> ~/.bashrc && source ~/.bashrc
 > ```
 
-Now, install the `brat` conda environment using the `.yml` file [found here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/workflow/envs/brat.yml).
+Now, install the `brat` conda environment using the `.yml` file [found here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml).
 
 ```bash
-wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/workflow/envs/brat.yml
+wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml
 conda env create -f brat.yml 
 ```
 
@@ -48,7 +48,7 @@ export PATH=/full/path/to/brat/:$PATH
 
 ## install brat conda environment
 conda activate
-wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/workflow/envs/brat.yml
+wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml
 conda env create -f brat.yml 
 
 ## activate brat and verify installation
@@ -101,7 +101,7 @@ export PATH=/full/path/to/brat/:$PATH
 
 ## install brat conda environment
 conda activate
-wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/workflow/envs/brat.yml
+wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml
 conda env create -f brat.yml 
 
 ## activate brat and verify installation
