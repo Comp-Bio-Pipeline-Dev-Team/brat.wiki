@@ -68,7 +68,48 @@ conda install conda-forge::apptainer
 ```
 
 # From Pre-Compiled Binary (source)
-Coming soon!!
+Installing `brat` from pre-compiled binaries is similar to installing the development version. You will first pull the `.tar.gz` file and unzip it.
+
+> [!IMPORTANT]
+> `brat` will be placed in the location you unzipped the `.tar.gz` file at! Take note of this location or move `brat` elsewhere. 
+
+```bash
+## NOTE: madi needs to fix this link!! it wont work until we publish our first release!
+wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/archive/brat_v1.0.0.tar.gz
+tar -zxvf brat_v1.0.0.tar.gz
+
+## optional clean up
+rm -r brat_v1.0.0.tar.gz
+```
+
+From this point on, all installation instructions are exactly the same as the development version. I've also repeated them below for your convenience, but if you would like further information, [see above](#development-version). 
+
+## Instructions put together
+
+```bash
+## NOTE: madi needs to fix this link!! it wont work until we publish our first release!
+wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/archive/brat_v1.0.0.tar.gz
+tar -zxvf brat_v1.0.0.tar.gz
+
+## optional clean up
+rm -r brat_v1.0.0.tar.gz
+
+## add brat to global path
+## this will need to be repeated every time you want to run brat unless
+## added to .bashrc/.zshrc
+export PATH=/full/path/to/brat/:$PATH
+
+## install brat conda environment
+conda activate
+wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/workflow/envs/brat.yml
+conda env create -f brat.yml 
+
+## activate brat and verify installation
+conda activate brat_v1.0.0
+## OPTIONAL: install apptainer
+## conda install conda-forge::apptainer
+brat --help
+```
 
 # Pip Package (conda)
 Coming soon!!
