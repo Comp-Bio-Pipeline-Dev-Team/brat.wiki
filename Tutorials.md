@@ -180,7 +180,11 @@ HPC execution means that you're running `brat` on a high-performance compute clu
 > [!IMPORTANT] 
 > `brat` currently **only supports slurm execution**! If you would like us to build out support for additional job schedulers, please open an issue.  
 
-HPC execution also requires a profile. This profile is incredibly important for communicating with slurm, managing job submissions, and resource requests. We've provided a [slurm profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/slurm_profile.yml) for you where we have already included the usual resources (time, memory, cores) required to run each step of `brat`. Depending on the HPC you're running `brat` on, you'll most likely need to change the partition and account entries of the slurm profile template. If you're unsure what to put, consult the documentation for your HPC.
+HPC execution also requires a profile. This profile is incredibly important for communicating with slurm, managing job submissions, and resource requests. We've provided a [slurm profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/slurm_profile.yml) for you where we have already included the usual resources (time, memory, cores) required to run each step of `brat`. 
+
+Most HPC cores support **hyperthreading**, meaning that each individual core has the ability to run multiple processes at once to increase computational efficiency. Some of the software tools used in `brat` support dividing up the computational work between multiple processes within a core (meaning they support **hyperthreading**). We have included an optional `--hyperthreaded` parameter to increase computational efficiency when running `brat` with an HPC. 
+
+Depending on the HPC you're running `brat` on, you'll most likely need to change the partition and account entries of the slurm profile template. If you're unsure what to put, consult the documentation for your HPC.
 
 ```yaml
 default-resources:
@@ -274,6 +278,7 @@ brat \
     --extra_rsem_params ' ' \
     --latency_wait 60 \ ## default is 60s, can be increased/decreased
     --use_singularity \ ## if included, will run with singularity/apptainer
+    --hyperthreaded \ ## if included, hardware supports multiple threads per core (most HPCs) 
     --dry_run ## if included, will pretend to run brat to check for file path errors before you actually run it 
 ```
 
