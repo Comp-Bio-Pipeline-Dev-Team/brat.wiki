@@ -184,6 +184,9 @@ HPC execution also requires a profile. This profile is incredibly important for 
 
 Most HPC cores support **hyperthreading**, meaning that each individual core has the ability to run multiple processes at once to increase computational efficiency. Some of the software tools used in `brat` support dividing up the computational work between multiple processes within a core (meaning they support **hyperthreading**). We have included an optional `--hyperthreaded` parameter to increase computational efficiency when running `brat` with an HPC. 
 
+> [!IMPORTANT]
+> Using the `--hyperthreaded` parameter is only recommended in an HPC context! _If you don't know if your computer/HPC supports hyperthreading, **do not** use it!_
+
 Depending on the HPC you're running `brat` on, you'll most likely need to change the partition and account entries of the slurm profile template. If you're unsure what to put, consult the documentation for your HPC.
 
 ```yaml
