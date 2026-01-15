@@ -1,4 +1,4 @@
-If you have ideas for questions to add to this page, please submit an issue!
+If you have pertinent questions to add to this page, please submit an issue!
 
 # What if my FASTQs are separated into subdirectories?
 
@@ -18,9 +18,45 @@ If your FASTQs are in subdirectories under `/home/my_bulk_seqs`, you would still
 
 # How do I configure resources used by `brat`?
 
-Instructions on how to define/alter resources in the workflow profile `.yaml` file. Make note of how to define threads based on whether your system can handle hyper-threading or not!!
+Resource usage is really only important when running `brat` on an HPC with slurm (or other job schedulers). Let's go through the [slurm workflow profile template](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/slurm_profile.yml) we've provided more in-depth. All steps `brat` moves through are already included under `set-resources:` (please don't change these!). Under each step are the different resources that need to be requested. Let's use the pre-trimming FASTQC step as an example:
 
-# `brat` started rerunning my analysis from the beginning even though multiple steps have already been completed!
+```yaml
+set-resources:
+    run_pretrimming_fastqc:
+        runtime: 60
+        mem: "1GB"
+        cpus_per_task: 1
+        nodes: 1
+        slurm_extra: "'--qos=normal' '--output=logs/slurm/pretrimming_fastqc/%J.log' '--error=logs/slurm/pretrimming_fastqc/%J.err'"
+```
+
+These resource requests have already been optimized on test samples but its ultimately up to the user whether they should be changed or not. `brat` runs most steps on a per-sample basis to increase computational efficiency (excluding index and report generation). 
+ 
+```yaml
+runtime: the amount of time (in minutes) that it will take to run one of your samples (overestimation is better)
+```
+
+```yaml
+mem: the amount of memory it will take to run one of your samples (in GB)
+```
+
+```yaml
+cpus_per_task: the number of cores required to fulfill your memory request 
+(in Alpine 1 core = 3.75GB of memory, so memory/3.75 = cpus_per_task)
+```
+
+```yaml
+nodes: the number of nodes you want your jobs run on, this should usually just be 1.
+```
+
+Any additional slurm parameters should be placed here, a big one that most HPCs require is `--qos` which tells slurm if the jobs you're running will take more or less than 24 hours to run (most steps in `brat` should not require more than 24 hours to run). Other _highly recommended slurm parameters_ are the `.log`/`.err` files which capture additional information on a per-step basis (i.e. if your job fails and you're not sure why). We have already included these in the template so they shouldn't need to be changed unless you really want to. 
+
+```yaml
+slurm_extra: all parameters need to be enclosed in double quotes ("") with each parameter being enclosed in single quotes ('') within 
+(i.e. "'--qos=normal'")
+```
+
+# `brat` started rerunning my analysis from the beginning even though multiple steps have already been completed?!
 
 When you run analysis through `brat`, it looks for the needed input and output files based on their names and overall file paths. So, if you reran `brat` on partially completed analysis but changed the names/locations of input or output files that have already been created, `brat` won't be able to find them and will rerun the full analysis. 
 
