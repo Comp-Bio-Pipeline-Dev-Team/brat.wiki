@@ -1,4 +1,26 @@
 # Development Version
+
+## Quick install instructions
+ 
+```bash
+## clone github repo
+git clone https://github.com/Comp-Bio-Pipeline-Dev-Team/brat.git
+
+## add brat to global path
+## this will need to be repeated every time you want to run brat unless
+## added to .bashrc/.zshrc
+export PATH=/full/path/to/brat/:$PATH
+
+## install brat conda environment
+conda activate
+wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml
+conda env create -f brat.yml 
+
+## activate brat and verify installation
+conda activate brat_v1.0.0
+brat --help
+```
+
 To install the current development version of `brat`, first clone the [GitHub repository](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat) in your preferred method.
 
 > [!IMPORTANT]
@@ -35,27 +57,6 @@ conda activate brat_v1.0.0
 brat --help
 ```
 
-## **Instructions put together**
-
-```bash
-## clone github repo
-git clone https://github.com/Comp-Bio-Pipeline-Dev-Team/brat.git
-
-## add brat to global path
-## this will need to be repeated every time you want to run brat unless
-## added to .bashrc/.zshrc
-export PATH=/full/path/to/brat/:$PATH
-
-## install brat conda environment
-conda activate
-wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml
-conda env create -f brat.yml 
-
-## activate brat and verify installation
-conda activate brat_v1.0.0
-brat --help
-```
-
 ## Optional: Install apptainer 
 
 If you would like to run `brat` using singularity images rather than conda environments, you will need to install `apptainer` ([see more information about which to choose here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/wiki/Tutorials#deployment-method)). **Sadly, `apptainer` installation is only supported for linux OS ([see workarounds here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/wiki/Local-Execution-with-Apptainer)).**
@@ -68,23 +69,8 @@ conda install conda-forge::apptainer
 ```
 
 # From Pre-Compiled Binary (source)
-Installing `brat` from pre-compiled binaries is similar to installing the development version. You will first pull the `.tar.gz` file and unzip it.
 
-> [!IMPORTANT]
-> `brat` will be placed in the location you unzipped the `.tar.gz` file at! Take note of this location or move `brat` elsewhere. 
-
-```bash
-## NOTE: madi needs to fix this link!! it wont work until we publish our first release!
-wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/archive/brat_v1.0.0.tar.gz
-tar -zxvf brat_v1.0.0.tar.gz
-
-## optional clean up
-rm -r brat_v1.0.0.tar.gz
-```
-
-From this point on, all installation instructions are exactly the same as the development version. I've also repeated them below for your convenience, but if you would like further information, [see above](#development-version). 
-
-## Instructions put together
+## Quick install instructions 
 
 ```bash
 ## NOTE: madi needs to fix this link!! it wont work until we publish our first release!
@@ -111,5 +97,21 @@ conda activate brat_v1.0.0
 brat --help
 ```
 
+Installing `brat` from pre-compiled binaries is similar to installing the development version. You will first pull the `.tar.gz` file and unzip it.
+
+> [!IMPORTANT]
+> `brat` will be placed in the location you unzipped the `.tar.gz` file at! Take note of this location or move `brat` elsewhere. 
+
+```bash
+## NOTE: madi needs to fix this link!! it wont work until we publish our first release!
+wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/archive/brat_v1.0.0.tar.gz
+tar -zxvf brat_v1.0.0.tar.gz
+
+## optional clean up
+rm -r brat_v1.0.0.tar.gz
+```
+
+From this point on, all installation instructions are exactly the same as the development version. I've also repeated them below for your convenience, but if you would like further information, [see above](#development-version). 
+
 # Pip Package (conda)
-Coming soon!!
+Currently in development...
