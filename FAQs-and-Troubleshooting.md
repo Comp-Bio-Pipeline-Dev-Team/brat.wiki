@@ -47,6 +47,8 @@ cpus_per_task: the number of cores required to fulfill your memory request
 
 ```yaml
 nodes: the number of nodes you want your jobs run on, this should usually just be 1.
+NOTE: if this is more than 1, you MUST write code for inter-node connection/communication otherwise it will not take 
+advantage of multi-node reservations (i.e. MPI, Open MPI, etc). 
 ```
 
 Any additional slurm parameters should be placed here, a big one that most HPCs require is `--qos` which tells slurm if the jobs you're running will take more or less than 24 hours to run (most steps in `brat` should not require more than 24 hours to run). Other _highly recommended slurm parameters_ are the `.log`/`.err` files which capture additional information on a per-step basis (i.e. if your job fails and you're not sure why). We have already included these in the template so they shouldn't need to be changed unless you really want to. 
