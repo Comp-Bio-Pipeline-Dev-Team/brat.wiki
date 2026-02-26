@@ -14,7 +14,7 @@ usage: brat    [-h] [--raw_seq_dir RAW_SEQ_DIR] [--metadata_file METADATA_FILE]
                [--ribosomal_int_list RIBOSOMAL_INT_LIST] [--run_rsem]
                [--extra_cutadapt_params EXTRA_CUTADAPT_PARAMS] [--extra_star_params EXTRA_STAR_PARAMS]
                [--extra_rsem_params EXTRA_RSEM_PARAMS] [--latency_wait LATENCY_WAIT]
-               [--use_singularity] [--dry_run] [--version]
+               [--use_singularity] [--hyperthreaded] [--dry_run] [--unlock] [--version]
 
 options:
   -h, --help            show this help message and exit
@@ -68,9 +68,14 @@ options:
   --use_singularity     If this parameter is specified, the workflow will run using singularity
                         containers instead of conda environments (default). NOTE: apptainer MUST be
                         installed to run this pipeline with singularity!
+  --hyperthreaded       If this parameter is specified, your computer supports hyperthreading and the 
+                        workflow will run with hyperthreading enabled (1.5 threads per core). If youre 
+                        unsure, do NOT include this parameter.
   --dry_run             If this parameter is specified, you can practice running the workflow without
                         actually starting it
-  --version, -v         show program's version number and exit
+  --unlock              If this parameter is specified, it will unlock the snakemake workflow in case it 
+                        was interrupted previously and left in a locked state.
+  --version, -v         show programs version number and exit
 ```
 
 ## Required input files
