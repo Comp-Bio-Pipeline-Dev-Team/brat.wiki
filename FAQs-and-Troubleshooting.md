@@ -64,6 +64,10 @@ When you run analysis through `brat`, it looks for the needed input and output f
 
 For additional information on why `brat` may be rerunning your analysis when it doesn't need to, [see here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/wiki/Tutorials#resuming-from-a-point-of-failure).
 
+# Updates to singularity images haven't been applied to my `brat` install?
+
+Sometimes the containers used by `brat` may need to be updated with bug fixes and/or improvements. If you have previously run `brat` using singularity, those older images may still be stored in your `.snakemake/singularity/` (local) or `apptainer_cache` (HPC) directory and as long as they exist, `brat` will not update them. To force `brat` to update the singularity images it uses, delete all hashed images out of the appropriate directory - this will prompt `brat` to update all images to the newest version. 
+
 # How do I know if my bulk RNA-seq analysis is ready for the next steps?
 
 Please see [this section](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/wiki/Beyond-the-Report) we wrote on interpreting the final report (`brat_run_report.html`) and possible next steps. 
