@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> Since `brat` is (mostly) written in python, you will need to install the required core dependencies into a conda environment for `brat` to run! These dependencies are included in the versioned `brat.yaml` file. 
+>
+> _This conda environment **should be fairly small** since it **does not include** any of the bioinformatics tools that `brat` references and manages internally!_
+
 # Development Version
 
 ## Quick install instructions
@@ -12,9 +17,7 @@ git clone https://github.com/Comp-Bio-Pipeline-Dev-Team/brat.git
 export PATH=/full/path/to/brat/:$PATH
 
 ## install brat conda environment
-conda activate
-wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml
-conda env create -f brat.yml 
+conda env create -f /full/path/to/brat/files_for_users/brat.yml 
 
 ## activate brat and verify installation
 conda activate brat_v1.0.0
@@ -43,11 +46,10 @@ echo $PATH
 > echo 'export PATH=/full/path/to/brat/:$PATH' >> ~/.bashrc && source ~/.bashrc
 > ```
 
-Now, install the `brat` conda environment using the `.yml` file [found here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml).
+Now, install the `brat` conda environment using the `.yml` file which can be found on the [repository here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml) and is included in the `brat` directory that you cloned above.
 
 ```bash
-wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml
-conda env create -f brat.yml 
+conda env create -f /full/path/to/brat/files_for_users/brat.yml 
 ```
 
 To verify the installation run the commands below.
@@ -86,9 +88,7 @@ rm -r brat_v1.0.0.tar.gz
 export PATH=/full/path/to/brat/:$PATH
 
 ## install brat conda environment
-conda activate
-wget https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/main/files_for_users/brat.yml
-conda env create -f brat.yml 
+conda env create -f /full/path/to/brat/files_for_users/brat.yml 
 
 ## activate brat and verify installation
 conda activate brat_v1.0.0
@@ -112,6 +112,3 @@ rm -r brat_v1.0.0.tar.gz
 ```
 
 From this point on, all installation instructions are exactly the same as the development version. I've also repeated them below for your convenience, but if you would like further information, [see above](#development-version). 
-
-# Pip Package (conda)
-Currently in development...
