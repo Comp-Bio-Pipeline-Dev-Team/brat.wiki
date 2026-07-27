@@ -3,8 +3,7 @@
 >
 > _This conda environment **should be fairly small** since it **does not include** any of the bioinformatics tools that `brat` references and manages internally!_
 
-<img width="1800" height="2058" alt="brat_installation_diagram" src="https://github.com/user-attachments/assets/bbd69a64-9ceb-416f-bb7f-b6b4586f0e75" />
-
+![](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/blob/drybones/brat_installation_diagram.png)
 
 # Development Version
 
