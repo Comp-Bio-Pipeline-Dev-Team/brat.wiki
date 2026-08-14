@@ -116,7 +116,10 @@ conda activate brat_v1.0.0
 brat --help
 ```
 
-# Optional: Install apptainer 
+# Optional: Install apptainer
+
+> [!IMPORTANT]
+> If you plan to run `brat` using singularity images on an HPC, _**before installing `apptainer`/`singularity`, first check that it isn't already present on the HPC**_ (HPCs will most likely already have `apptainer`/`singularity` installed)!
 
 If you would like to run `brat` using singularity images rather than conda environments, you will need to install `apptainer` ([see more information about which to choose here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/wiki/Tutorials#deployment-method)). **Sadly, `apptainer` installation is only supported for linux OS ([see workarounds here](https://github.com/Comp-Bio-Pipeline-Dev-Team/brat/wiki/Local-Execution-with-Apptainer)).**
 
